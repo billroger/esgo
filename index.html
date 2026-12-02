@@ -123,16 +123,10 @@
 
       /* Section titles */
       .sec-title { display: flex; align-items: center; gap: 12px; margin: 34px 0 0; }
-      .sec-title .num {
-        width: 30px; height: 30px; border-radius: 50%; flex: none;
-        background: var(--green); color: #fff; font-size: 15px; font-weight: 800;
-        display: flex; align-items: center; justify-content: center;
-      }
       .sec-title h2 { font-size: 18.5px; font-weight: 800; color: var(--navy); margin: 0; }
       .sec-title .hint { margin-left: auto; font-size: 12.5px; color: var(--faint); font-weight: 500; }
 
-      /* Hero band — pale lime gradient stage, eSIM card centred (VIB Max style) */
-      .sec-title.first { margin-top: 24px; }
+      /* Hero band — pale lime gradient stage (VIB Max style) */
       .hero {
         margin: 18px -38px 0; padding: 36px 38px 30px; text-align: center;
         background:
@@ -142,35 +136,56 @@
       @media (max-width: 560px) {
         .hero { margin: 16px -20px 0; padding: 30px 20px 26px; }
       }
-      .esim-card {
-        background: #fff; max-width: 296px; margin: 0 auto; text-align: left;
-        border: 1px solid rgba(110, 150, 30, .16); border-radius: 20px;
-        padding: 18px 20px 16px;
-        box-shadow: 0 30px 50px -18px rgba(74, 120, 10, .38), 0 4px 14px rgba(74, 120, 10, .10);
+      .hero-thanks { margin: 0; font-size: 20px; font-weight: 800; color: var(--navy); line-height: 1.35; }
+      .hero-note { margin: 8px auto 0; font-size: 14.5px; line-height: 1.65; color: var(--ink); max-width: 500px; }
+      .hero-note b { color: var(--green-dark); }
+
+      /* Per-eSIM blocks — one block per eSIM in the order; packages and
+         SM-DP+ / activation / LPA codes differ from block to block */
+      .esim-list { margin-top: 20px; display: grid; gap: 18px; }
+      .esim-block {
+        border: 1px solid var(--line); border-radius: 16px;
+        padding: 20px 22px; overflow: hidden; background: #fff;
       }
-      .qr-frame {
-        display: block; background: #fff; padding: 4px 6px 4px;
-        line-height: 0; text-align: center;
+      .esim-body { display: flex; gap: 20px; align-items: flex-start; }
+      .esim-qr { flex: none; width: 196px; text-align: center; }
+      .esim-qr img { width: 196px; height: 196px; max-width: 100%; display: block; }
+      .esim-qr p { font-size: 12px; color: var(--faint); line-height: 1.55; margin: 8px 0 0; }
+      .esim-qr p.esim-specs { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-top: 6px; }
+      .esim-qr p.esim-specs span { color: var(--faint); font-weight: 500; }
+      .esim-info { flex: 1; min-width: 0; }
+      /* Right column: two zones, each on its own light panel background
+         so the zones read apart without an outer border — group 1 is Mã
+         đơn đối tác + ICCID, group 2 is the manual-install codes under
+         "Không quét được? Cài thủ công:". Labels are muted, values stay
+         dark, and a clear border line separates the items inside a zone.
+         In the manual-install zone each item stacks: the label sits on
+         its own line, the code (with its Chép button) on the line below. */
+      .esim-group {
+        background: var(--panel); border-radius: 12px;
+        padding: 14px 16px;
       }
-      .qr-frame img { width: 228px; height: 228px; max-width: 100%; }
-      .esim-card .ec-foot {
-        display: flex; align-items: center; justify-content: space-between; gap: 10px;
-        border-top: 1px dashed var(--line); margin-top: 10px; padding-top: 12px;
+      .esim-group + .esim-group { margin-top: 12px; }
+      .esim-group .g-line { margin: 0; font-size: 13.5px; line-height: 1.55; }
+      .esim-group .g-line + .g-line { margin-top: 9px; border-top: 1px solid #d8e2ec; padding-top: 9px; }
+      .esim-group .g-label { font-weight: 600; color: var(--sub); white-space: nowrap; }
+      .esim-group .g-value {
+        font-family: var(--mono); font-weight: 600; color: var(--ink); word-break: break-all;
       }
-      .esim-card .ec-foot .dest { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
-      .esim-card .ec-foot .plan { font-size: 13.5px; font-weight: 800; color: var(--green-dark); white-space: nowrap; }
-      .hero .warn { background: rgba(255, 247, 232, .94); }
-      .qr-cap { margin: 16px auto 0; font-size: 14.5px; line-height: 1.6; color: var(--ink); max-width: 420px; }
-      .qr-cap b { color: var(--green-dark); }
-      .warn {
-        margin: 18px auto 0; max-width: 460px; text-align: left;
-        display: flex; gap: 10px; align-items: flex-start;
-        background: var(--amber-bg); border: 1px solid var(--amber-line);
-        border-radius: 12px; padding: 12px 14px;
-        font-size: 13.5px; line-height: 1.55; color: var(--amber-ink);
+      .esim-group .g-title { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--navy); }
+      .esim-group .g-code { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 3px 8px; font-size: 13.5px; line-height: 1.55; }
+      .esim-group .g-code .g-label { flex: 0 0 100%; }
+      .esim-group .g-code + .g-code { margin-top: 9px; border-top: 1px solid #d8e2ec; padding-top: 9px; }
+      .esim-group .g-code code {
+        flex: 1; min-width: 0; font-family: var(--mono); font-size: 13.5px;
+        font-weight: 600; color: var(--ink); word-break: break-all;
       }
-      .warn svg { flex: none; margin-top: 1px; }
-      .warn b { font-weight: 700; }
+      .esim-info .copy-btn { flex: none; min-height: 30px; padding: 4px 10px; font-size: 12.5px; border-radius: 8px; }
+      @media (max-width: 560px) {
+        .esim-block { padding: 18px 16px; }
+        .esim-body { flex-direction: column; align-items: center; }
+        .esim-info { width: 100%; }
+      }
 
       /* Manual codes */
       .manual { margin-top: 18px; }
@@ -271,16 +286,10 @@
         border: 1px solid var(--line); background: var(--panel); border-radius: 9px;
         padding: 7px 11px; font-weight: 700; font-size: 12.5px; color: var(--ink); margin-top: 1px;
       }
-      .pdf-dl {
-        flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        background: var(--green); color: #fff; text-decoration: none;
-        font-size: 14px; font-weight: 800; border-radius: 10px; padding: 12px 16px;
-        min-height: 46px; transition: background .15s ease; white-space: nowrap;
-      }
-      .pdf-dl:hover { background: var(--green-dark); }
+      .attach a.chip { text-decoration: none; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+      .attach a.chip:hover { background: var(--green-tint); border-color: #bfe6cf; }
       @media (max-width: 560px) {
         .attach { flex-direction: column; align-items: stretch; }
-        .pdf-dl { width: 100%; }
       }
 
       /* CTA */
@@ -315,7 +324,7 @@
       }
       .toast.show { opacity: 1; transform: translate(-50%, 0); }
       @media (prefers-reduced-motion: reduce) {
-        .toast, .copy-btn, .tab-btn, .cta, .pdf-dl { transition: none; }
+        .toast, .copy-btn, .tab-btn, .cta { transition: none; }
       }
     </style>
   </head>
@@ -331,101 +340,91 @@
             <div class="ord">Mã đơn<br /><b>{{order_code}}</b></div>
           </div>
 
-          <!-- 1 · QR — hero gradient band, eSIM card centred -->
-          <div class="sec-title first">
-            <span class="num">1</span>
-            <h2>Quét mã QR để cài đặt</h2>
-            <span class="hint">Cách nhanh nhất</span>
-          </div>
+          <!-- Lời chào lên đầu; dải gradient chỉ còn câu cảm ơn + một lưu ý ngắn -->
+          <h1 class="greet">Xin chào {{customer_name}},</h1>
 
           <div class="hero">
-            <div class="esim-card">
-              <div class="qr-frame">
-                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYwAAAGMAQMAAADz9wcJAAAABlBMVEURGCf///8AJgUnAAABq0lEQVR42u2c0W3DMAwFhS6g/bfUBmob2+Sj5J+QLtCiJwSBk/h+jANF0ozbfHeNBgICAvLbkGarv74Zr4Ov7/v3T9sJH+3tBfKfkXa4dKyglpqmJ+AYSMqxI0ZZ4DK1/HWdgGMgDzh2bZcWzXAM5FnH3C4cA/mBfMzjmApGPgZSdEzKxvsXdSVIzTFdi10a5a52BxcZJJuPNW9WnI0LSf7tVxwDycSxEX2z7Mu6ZJqY4RhIyrGz4d+nHdxkaOfJXGSQQhyzitKryDW44RhIsq7sW+9CBAvu4RhIqq60OKaV5ta1wDGQQg92eEAL7zJ6wV4JUuqPjS3/t49z6taJYyC5fEzbF4tUoZWBYyDZvdISe3Us5GPslSBFx+KghTZgve2PYyDle0nhxmULsnmUwzGQ9F45bwYt9qkMHANJ1pUzJPZu1DLkTxwDydaVFqnCrEWfyxwsjoGk90odHvNh/i0rY68EKeX8y3SiNGNjoOMig9Qc00xMjj2m4RhI2TG9l3RunVog4BhILR/zBxT0deia/hjIU/9L0vAVsjLqSpAn+mM8hQYEBOSvIZ+5JUCAsnFGpgAAAABJRU5ErkJggg==" alt="Mã QR cài đặt eSIM Esgo — quét bằng camera hoặc tính năng Thêm eSIM trên điện thoại" width="228" height="228" />
-              </div>
-              <div class="ec-foot">
-                <span class="dest">Việt Nam</span>
-                <span class="plan">5GB · 7 ngày</span>
-              </div>
-            </div>
-            <p class="qr-cap">
-              Mở <b>camera</b> hoặc vào <b>Cài đặt › Thêm eSIM</b> trên điện thoại cần cài,
-              hướng vào mã QR này và làm theo hướng dẫn trên màn hình.
-            </p>
-            <div class="warn" role="note">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1V8a5 5 0 0 0-5-5Zm-3 8V8a3 3 0 1 1 6 0v3H9Z" fill="#b97e10"/><circle cx="12" cy="16.5" r="1.8" fill="#b97e10"/></svg>
-              <span><b>Bảo mật:</b> mỗi mã QR chỉ cài được <b>một lần, trên một máy</b>. Đừng chụp màn hình hay chuyển tiếp email này cho người khác — ai có mã là cài được eSIM của bạn.</span>
-            </div>
+            <p class="hero-thanks">Cảm ơn bạn đã mua eSIM tại Esgo!</p>
+            <p class="hero-note">Các eSIM của đơn nằm ngay bên dưới — mỗi eSIM có <b>mã QR và bộ mã cài đặt riêng</b>. <b>Mỗi QR chỉ cài được cho một máy.</b></p>
           </div>
 
-          <h1 class="greet">Xin chào {{customer_name}},</h1>
-          <p class="intro">
-            Cảm ơn bạn đã mua eSIM tại Esgo. eSIM của bạn đã sẵn sàng — chỉ cần
-            <b>quét mã QR ở phía trên</b> là cài xong trong khoảng 2 phút, không cần chờ giao SIM vật lý.
-          </p>
+          <!-- Mỗi eSIM trong đơn là một khối riêng: gói cước có thể khác nhau, và địa chỉ
+               SM-DP+ / mã kích hoạt / LPA / ICCID của eSIM nào chỉ dùng cho eSIM đó.
+               Khi gửi thật, hệ thống lặp khối .esim-block cho từng eSIM trong đơn và thay
+               ảnh QR riêng của từng eSIM (biến {{esimN_qr_image_url}}).
+               Bản xem trước hiển thị mẫu 3 eSIM: eSIM 1 và 2 cùng gói, eSIM 3 khác gói. -->
+          <div class="esim-list">
 
-          <div class="manual">
-            <p class="m-label">Không quét được mã QR?</p>
-            <p class="m-note">Chọn “Nhập chi tiết thủ công” (Enter details manually) trong màn hình Thêm eSIM rồi sao chép các thông tin dưới đây — bấm nút <b>Chép</b> để tránh gõ sai:</p>
+            <article class="esim-block">
+              <div class="esim-body">
+                <div class="esim-qr">
+                  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYwAAAGMAQMAAADz9wcJAAAABlBMVEURGCf///8AJgUnAAABq0lEQVR42u2c0W3DMAwFhS6g/bfUBmob2+Sj5J+QLtCiJwSBk/h+jANF0ozbfHeNBgICAvLbkGarv74Zr4Ov7/v3T9sJH+3tBfKfkXa4dKyglpqmJ+AYSMqxI0ZZ4DK1/HWdgGMgDzh2bZcWzXAM5FnH3C4cA/mBfMzjmApGPgZSdEzKxvsXdSVIzTFdi10a5a52BxcZJJuPNW9WnI0LSf7tVxwDycSxEX2z7Mu6ZJqY4RhIyrGz4d+nHdxkaOfJXGSQQhyzitKryDW44RhIsq7sW+9CBAvu4RhIqq60OKaV5ta1wDGQQg92eEAL7zJ6wV4JUuqPjS3/t49z6taJYyC5fEzbF4tUoZWBYyDZvdISe3Us5GPslSBFx+KghTZgve2PYyDle0nhxmULsnmUwzGQ9F45bwYt9qkMHANJ1pUzJPZu1DLkTxwDydaVFqnCrEWfyxwsjoGk90odHvNh/i0rY68EKeX8y3SiNGNjoOMig9Qc00xMjj2m4RhI2TG9l3RunVog4BhILR/zBxT0deia/hjIU/9L0vAVsjLqSpAn+mM8hQYEBOSvIZ+5JUCAsnFGpgAAAABJRU5ErkJggg==" alt="Mã QR cài đặt eSIM 1 — gói Malaysia 5GB · 7 ngày" width="228" height="228" />
+                  <p>Quét mã bằng camera hoặc tính năng Thêm eSIM trên điện thoại</p>
+                  <p class="esim-specs">5GB <span>·</span> 7 ngày</p>
+                </div>
+                <div class="esim-info">
+                  <div class="esim-group">
+                    <p class="g-line"><span class="g-label">Mã đơn đối tác:</span> <span class="g-value">{{esim1_partner_order_code}}</span></p>
+                    <p class="g-line"><span class="g-label">ICCID:</span> <span class="g-value">{{esim1_iccid}}</span></p>
+                  </div>
+                  <div class="esim-group">
+                    <p class="g-title">Không quét được? Cài thủ công:</p>
+                    <div class="g-code"><span class="g-label">Địa chỉ SM-DP+:</span><code>{{esim1_smdp_address}}</code><button class="copy-btn" type="button" data-copy="{{esim1_smdp_address}}">Chép</button></div>
+                    <div class="g-code"><span class="g-label">Mã kích hoạt:</span><code>{{esim1_activation_code}}</code><button class="copy-btn" type="button" data-copy="{{esim1_activation_code}}">Chép</button></div>
+                    <div class="g-code"><span class="g-label">Chuỗi LPA đầy đủ:</span><code>LPA:1${{esim1_smdp_address}}${{esim1_activation_code}}</code><button class="copy-btn" type="button" data-copy="LPA:1${{esim1_smdp_address}}${{esim1_activation_code}}">Chép</button></div>
+                  </div>
+                </div>
+              </div>
+            </article>
 
-            <div class="code-row">
-              <div class="ck"><span class="t">Địa chỉ SM-DP+</span></div>
-              <code>{{smdp_address}}</code>
-              <button class="copy-btn" type="button" data-copy="{{smdp_address}}">Chép</button>
-            </div>
-            <div class="code-row">
-              <div class="ck"><span class="t">Mã kích hoạt</span></div>
-              <code>{{activation_code}}</code>
-              <button class="copy-btn" type="button" data-copy="{{activation_code}}">Chép</button>
-            </div>
-            <div class="code-row">
-              <div class="ck"><span class="t">Chuỗi LPA đầy đủ</span></div>
-              <code>LPA:1${{smdp_address}}${{activation_code}}</code>
-              <button class="copy-btn" type="button" data-copy="LPA:1${{smdp_address}}${{activation_code}}">Chép</button>
-            </div>
+            <article class="esim-block">
+              <div class="esim-body">
+                <div class="esim-qr">
+                  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYwAAAGMAQMAAADz9wcJAAAABlBMVEURGCf///8AJgUnAAABq0lEQVR42u2c0W3DMAwFhS6g/bfUBmob2+Sj5J+QLtCiJwSBk/h+jANF0ozbfHeNBgICAvLbkGarv74Zr4Ov7/v3T9sJH+3tBfKfkXa4dKyglpqmJ+AYSMqxI0ZZ4DK1/HWdgGMgDzh2bZcWzXAM5FnH3C4cA/mBfMzjmApGPgZSdEzKxvsXdSVIzTFdi10a5a52BxcZJJuPNW9WnI0LSf7tVxwDycSxEX2z7Mu6ZJqY4RhIyrGz4d+nHdxkaOfJXGSQQhyzitKryDW44RhIsq7sW+9CBAvu4RhIqq60OKaV5ta1wDGQQg92eEAL7zJ6wV4JUuqPjS3/t49z6taJYyC5fEzbF4tUoZWBYyDZvdISe3Us5GPslSBFx+KghTZgve2PYyDle0nhxmULsnmUwzGQ9F45bwYt9qkMHANJ1pUzJPZu1DLkTxwDydaVFqnCrEWfyxwsjoGk90odHvNh/i0rY68EKeX8y3SiNGNjoOMig9Qc00xMjj2m4RhI2TG9l3RunVog4BhILR/zBxT0deia/hjIU/9L0vAVsjLqSpAn+mM8hQYEBOSvIZ+5JUCAsnFGpgAAAABJRU5ErkJggg==" alt="Mã QR cài đặt eSIM 2 — gói Malaysia 5GB · 7 ngày" width="228" height="228" />
+                  <p>Quét mã bằng camera hoặc tính năng Thêm eSIM trên điện thoại</p>
+                  <p class="esim-specs">5GB <span>·</span> 7 ngày</p>
+                </div>
+                <div class="esim-info">
+                  <div class="esim-group">
+                    <p class="g-line"><span class="g-label">Mã đơn đối tác:</span> <span class="g-value">{{esim2_partner_order_code}}</span></p>
+                    <p class="g-line"><span class="g-label">ICCID:</span> <span class="g-value">{{esim2_iccid}}</span></p>
+                  </div>
+                  <div class="esim-group">
+                    <p class="g-title">Không quét được? Cài thủ công:</p>
+                    <div class="g-code"><span class="g-label">Địa chỉ SM-DP+:</span><code>{{esim2_smdp_address}}</code><button class="copy-btn" type="button" data-copy="{{esim2_smdp_address}}">Chép</button></div>
+                    <div class="g-code"><span class="g-label">Mã kích hoạt:</span><code>{{esim2_activation_code}}</code><button class="copy-btn" type="button" data-copy="{{esim2_activation_code}}">Chép</button></div>
+                    <div class="g-code"><span class="g-label">Chuỗi LPA đầy đủ:</span><code>LPA:1${{esim2_smdp_address}}${{esim2_activation_code}}</code><button class="copy-btn" type="button" data-copy="LPA:1${{esim2_smdp_address}}${{esim2_activation_code}}">Chép</button></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="esim-block">
+              <div class="esim-body">
+                <div class="esim-qr">
+                  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYwAAAGMAQMAAADz9wcJAAAABlBMVEURGCf///8AJgUnAAABq0lEQVR42u2c0W3DMAwFhS6g/bfUBmob2+Sj5J+QLtCiJwSBk/h+jANF0ozbfHeNBgICAvLbkGarv74Zr4Ov7/v3T9sJH+3tBfKfkXa4dKyglpqmJ+AYSMqxI0ZZ4DK1/HWdgGMgDzh2bZcWzXAM5FnH3C4cA/mBfMzjmApGPgZSdEzKxvsXdSVIzTFdi10a5a52BxcZJJuPNW9WnI0LSf7tVxwDycSxEX2z7Mu6ZJqY4RhIyrGz4d+nHdxkaOfJXGSQQhyzitKryDW44RhIsq7sW+9CBAvu4RhIqq60OKaV5ta1wDGQQg92eEAL7zJ6wV4JUuqPjS3/t49z6taJYyC5fEzbF4tUoZWBYyDZvdISe3Us5GPslSBFx+KghTZgve2PYyDle0nhxmULsnmUwzGQ9F45bwYt9qkMHANJ1pUzJPZu1DLkTxwDydaVFqnCrEWfyxwsjoGk90odHvNh/i0rY68EKeX8y3SiNGNjoOMig9Qc00xMjj2m4RhI2TG9l3RunVog4BhILR/zBxT0deia/hjIU/9L0vAVsjLqSpAn+mM8hQYEBOSvIZ+5JUCAsnFGpgAAAABJRU5ErkJggg==" alt="Mã QR cài đặt eSIM 3 — gói Hàn Quốc 10GB · 15 ngày" width="228" height="228" />
+                  <p>Quét mã bằng camera hoặc tính năng Thêm eSIM trên điện thoại</p>
+                  <p class="esim-specs">10GB <span>·</span> 15 ngày</p>
+                </div>
+                <div class="esim-info">
+                  <div class="esim-group">
+                    <p class="g-line"><span class="g-label">Mã đơn đối tác:</span> <span class="g-value">{{esim3_partner_order_code}}</span></p>
+                    <p class="g-line"><span class="g-label">ICCID:</span> <span class="g-value">{{esim3_iccid}}</span></p>
+                  </div>
+                  <div class="esim-group">
+                    <p class="g-title">Không quét được? Cài thủ công:</p>
+                    <div class="g-code"><span class="g-label">Địa chỉ SM-DP+:</span><code>{{esim3_smdp_address}}</code><button class="copy-btn" type="button" data-copy="{{esim3_smdp_address}}">Chép</button></div>
+                    <div class="g-code"><span class="g-label">Mã kích hoạt:</span><code>{{esim3_activation_code}}</code><button class="copy-btn" type="button" data-copy="{{esim3_activation_code}}">Chép</button></div>
+                    <div class="g-code"><span class="g-label">Chuỗi LPA đầy đủ:</span><code>LPA:1${{esim3_smdp_address}}${{esim3_activation_code}}</code><button class="copy-btn" type="button" data-copy="LPA:1${{esim3_smdp_address}}${{esim3_activation_code}}">Chép</button></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
           </div>
 
-          <!-- Package hero -->
-          <section class="pkg" aria-label="Thông tin gói eSIM">
-            <div class="pkg-top">
-              <div>
-                <div class="pkg-kicker">eSIM dữ liệu · Việt Nam</div>
-                <div class="pkg-name">5GB · 7 ngày</div>
-                <div class="pkg-sub">Gói {{package_code}} · eSIM {{esim_index}}/{{esim_total}}</div>
-                <span class="status-pill"><span class="dot"></span>Sẵn sàng cài đặt — chưa kích hoạt</span>
-              </div>
-              <div class="pkg-price">
-                <div class="amt">{{total_paid}}</div>
-                <div class="per">Đã thanh toán · {{purchase_date}}</div>
-              </div>
-            </div>
-            <div class="specs">
-              <div class="spec">
-                <div class="k">Dung lượng</div>
-                <div class="v">5GB</div>
-                <div class="n">Tốc độ cao</div>
-              </div>
-              <div class="spec">
-                <div class="k">Thời hạn</div>
-                <div class="v">7 ngày</div>
-                <div class="n">Tính từ lúc kích hoạt tại điểm đến</div>
-              </div>
-              <div class="spec">
-                <div class="k">Hết 5GB thì sao?</div>
-                <div class="v">256 kbps</div>
-                <div class="n">Vẫn dùng tiếp đến hết hạn (FUP)</div>
-              </div>
-              <div class="spec">
-                <div class="k">Loại SIM</div>
-                <div class="v">Chỉ dữ liệu</div>
-                <div class="n">Không số điện thoại, không nghe gọi</div>
-              </div>
-            </div>
-          </section>
-
-          <!-- 2 · Order -->
+          <!-- Order -->
           <div class="sec-title">
-            <span class="num">2</span>
             <h2>Thông tin đơn hàng</h2>
           </div>
 
@@ -436,31 +435,14 @@
             <div class="row total"><span class="k">Tổng thanh toán</span><span class="v">{{total_paid}}</span></div>
           </div>
 
-          <div class="tech">
-            <div class="code-row">
-              <div class="ck"><span class="t">ICCID</span></div>
-              <code>{{iccid}}</code>
-              <button class="copy-btn" type="button" data-copy="{{iccid}}">Chép</button>
-            </div>
-            <div class="code-row">
-              <div class="ck"><span class="t">Mã đơn đối tác</span></div>
-              <code>{{partner_order_code}}</code>
-              <button class="copy-btn" type="button" data-copy="{{partner_order_code}}">Chép</button>
-            </div>
-          </div>
-
           <div class="attach">
             <div class="attach-main">
-              <span class="chip">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.5l-8.2 8.2a5.5 5.5 0 0 1-7.8-7.8L13 4.9a3.7 3.7 0 0 1 5.2 5.2l-7.8 7.8a1.85 1.85 0 0 1-2.6-2.6l7-7" stroke="#00a651" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <a class="chip" href="{{pdf_url}}" download data-download aria-label="Tải file PDF tổng hợp mã QR và thông tin cài đặt">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14 7.8 9.8M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="#00a651" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 File PDF
-              </span>
-              <span>File PDF tổng hợp mã QR và toàn bộ thông tin cài đặt — bấm nút bên cạnh để <b>tải file về máy</b> và lưu lại dùng khi không có mạng. File này cũng được đính kèm trong email.</span>
+              </a>
+              <span>File PDF tổng hợp mã QR và toàn bộ thông tin cài đặt của các eSIM trong đơn — bấm vào <b>File PDF</b> để tải file về máy, lưu lại dùng khi không có mạng. File này cũng được đính kèm trong email.</span>
             </div>
-            <a class="pdf-dl" href="{{pdf_url}}" download data-download>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14 7.8 9.8M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Tải file PDF
-            </a>
           </div>
 
           <a class="cta" href="#" onclick="return false;">
