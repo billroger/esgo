@@ -261,13 +261,26 @@
       .tech .copy-btn { min-height: 36px; font-size: 12.5px; padding: 6px 11px; }
 
       .attach {
-        margin-top: 16px; display: flex; gap: 10px; align-items: center;
+        margin-top: 16px; display: flex; gap: 14px; align-items: center; justify-content: space-between;
+        border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
         font-size: 13.5px; color: var(--sub); line-height: 1.6;
       }
+      .attach .attach-main { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
       .attach .chip {
         flex: none; display: inline-flex; align-items: center; gap: 7px;
         border: 1px solid var(--line); background: var(--panel); border-radius: 9px;
-        padding: 7px 11px; font-weight: 700; font-size: 12.5px; color: var(--ink);
+        padding: 7px 11px; font-weight: 700; font-size: 12.5px; color: var(--ink); margin-top: 1px;
+      }
+      .pdf-dl {
+        flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        background: var(--green); color: #fff; text-decoration: none;
+        font-size: 14px; font-weight: 800; border-radius: 10px; padding: 12px 16px;
+        min-height: 46px; transition: background .15s ease; white-space: nowrap;
+      }
+      .pdf-dl:hover { background: var(--green-dark); }
+      @media (max-width: 560px) {
+        .attach { flex-direction: column; align-items: stretch; }
+        .pdf-dl { width: 100%; }
       }
 
       /* CTA */
@@ -298,10 +311,11 @@
         transition: opacity .2s ease, transform .2s ease; z-index: 50;
         box-shadow: 0 12px 30px -10px rgba(0,0,0,.4);
         display: flex; align-items: center; gap: 8px;
+        max-width: calc(100vw - 32px); text-align: center;
       }
       .toast.show { opacity: 1; transform: translate(-50%, 0); }
       @media (prefers-reduced-motion: reduce) {
-        .toast, .copy-btn, .tab-btn, .cta { transition: none; }
+        .toast, .copy-btn, .tab-btn, .cta, .pdf-dl { transition: none; }
       }
     </style>
   </head>
@@ -409,98 +423,9 @@
             </div>
           </section>
 
-          <!-- 2 · Steps -->
+          <!-- 2 · Order -->
           <div class="sec-title">
             <span class="num">2</span>
-            <h2>Hướng dẫn cài đặt</h2>
-            <span class="hint">Chọn loại máy của bạn</span>
-          </div>
-
-          <div class="prep">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 18.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5ZM12 13c-1.9 0-3.7.75-5 2.05l2.1 2.1A4.6 4.6 0 0 1 12 16.3c1.1 0 2.1.3 2.9.85l2.1-2.1A7.9 7.9 0 0 0 12 13Zm0-5.5c-3.45 0-6.7 1.35-9.15 3.8l2.1 2.1A10.4 10.4 0 0 1 12 10.5c2.65 0 5.15 1 7.05 2.9l2.1-2.1A13.3 13.3 0 0 0 12 7.5Zm0-5.5C7.7 2 3.6 3.65.45 6.8l2.1 2.1A16.9 16.9 0 0 1 12 5c3.4 0 6.65 1.3 9.45 3.9l2.1-2.1C20.4 3.65 16.3 2 12 2Z" fill="#00a651"/></svg>
-            <span><b>Trước khi cài:</b> kết nối Wi-Fi ổn định và cài khi đang có mạng. Bạn có thể cài sẵn trước chuyến đi — <b>hạn 7 ngày chỉ bắt đầu tính từ lúc eSIM kích hoạt tại điểm đến</b>, không tính từ lúc cài.</span>
-          </div>
-
-          <div class="tabs" role="tablist" aria-label="Chọn hệ điều hành">
-            <button class="tab-btn" type="button" role="tab" id="tab-ios" aria-selected="true" aria-controls="panel-ios">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.39 2.1 2.95 3.6 2.89 1.45-.06 2-.93 3.74-.93s2.24.93 3.77.9c1.56-.02 2.55-1.41 3.5-2.8 1.1-1.61 1.56-3.17 1.58-3.25-.03-.01-3.04-1.17-3.07-4.61ZM14.16 4.06c.8-.97 1.34-2.32 1.19-3.66-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63Z"/></svg>
-              iPhone (iOS)
-            </button>
-            <button class="tab-btn" type="button" role="tab" id="tab-android" aria-selected="false" aria-controls="panel-android">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8 5.2 8.3a.55.55 0 0 1 .95-.55l1.5 2.6A11.6 11.6 0 0 1 12 9.9c1.55 0 3.02.3 4.35.85l1.5-2.6a.55.55 0 1 1 .95.55l-1.4 2.5c1.86.95 3.1 2.5 3.1 4.2H3.5c0-1.7 1.24-3.25 3.1-4.2ZM8.2 13.6a.95.95 0 1 0 0 1.9.95.95 0 0 0 0-1.9Zm7.6 0a.95.95 0 1 0 0 1.9.95.95 0 0 0 0-1.9ZM3.9 17.1h16.2v2.35a1.6 1.6 0 0 1-3.2 0v-1.5h-2.7v3.9a1.6 1.6 0 1 1-3.2 0v-3.9H9.9v3.9a1.6 1.6 0 1 1-3.2 0v-3.9H4v1.5a1.6 1.6 0 1 1-3.2 0V17.1h3.1Z" transform="translate(0 -.6)"/></svg>
-              Android
-            </button>
-          </div>
-
-          <div class="tab-panel" id="panel-ios" role="tabpanel" aria-labelledby="tab-ios">
-            <ol class="steps">
-              <li>
-                <span class="n">1</span>
-                <div>
-                  <div class="s-t">Mở trình Thêm eSIM</div>
-                  <div class="s-d">Vào <span class="path">Cài đặt › Di động › Thêm eSIM</span>, chọn <b>Dùng mã QR</b>.</div>
-                </div>
-              </li>
-              <li>
-                <span class="n">2</span>
-                <div>
-                  <div class="s-t">Quét mã QR ở mục 1</div>
-                  <div class="s-d">Hướng camera vào mã QR trong email này, bấm <b>Tiếp tục</b> rồi <b>Kích hoạt</b>. Nếu máy báo không quét được, chọn “Nhập chi tiết thủ công” và dùng mã SM-DP+ ở trên.</div>
-                </div>
-              </li>
-              <li>
-                <span class="n">3</span>
-                <div>
-                  <div class="s-t">Đặt tên cho eSIM</div>
-                  <div class="s-d">Đặt nhãn đường truyền là <b>“Esgo”</b> để dễ phân biệt với SIM chính, và chọn Esgo làm đường truyền <b>Dữ liệu di động</b> khi tới nơi.</div>
-                </div>
-              </li>
-              <li>
-                <span class="n">4</span>
-                <div>
-                  <div class="s-t">Tới nơi: bật Chuyển vùng dữ liệu</div>
-                  <div class="s-d">Vào <span class="path">Cài đặt › Di động › Esgo</span> và bật <b>Chuyển vùng dữ liệu</b>. Chờ khoảng 1 phút để máy bắt sóng — hạn 7 ngày bắt đầu tính từ thời điểm này.</div>
-                </div>
-              </li>
-            </ol>
-          </div>
-
-          <div class="tab-panel" id="panel-android" role="tabpanel" aria-labelledby="tab-android" hidden>
-            <ol class="steps">
-              <li>
-                <span class="n">1</span>
-                <div>
-                  <div class="s-t">Mở trình quản lý SIM</div>
-                  <div class="s-d">Vào <span class="path">Cài đặt › Kết nối › Trình quản lý SIM</span> (máy Pixel: <span class="path">Cài đặt › Mạng và Internet › SIM</span>), chọn <b>Thêm eSIM</b>.</div>
-                </div>
-              </li>
-              <li>
-                <span class="n">2</span>
-                <div>
-                  <div class="s-t">Quét mã QR ở mục 1</div>
-                  <div class="s-d">Chọn <b>Quét mã QR</b> và hướng camera vào mã trong email này. Nếu không quét được, chọn nhập thủ công và dùng địa chỉ SM-DP+ cùng mã kích hoạt ở trên.</div>
-                </div>
-              </li>
-              <li>
-                <span class="n">3</span>
-                <div>
-                  <div class="s-t">Đặt tên và chọn SIM dữ liệu</div>
-                  <div class="s-d">Đặt tên eSIM là <b>“Esgo”</b>, và khi tới nơi hãy chọn Esgo làm SIM cho <b>Dữ liệu di động</b>.</div>
-                </div>
-              </li>
-              <li>
-                <span class="n">4</span>
-                <div>
-                  <div class="s-t">Tới nơi: bật Chuyển vùng</div>
-                  <div class="s-d">Bật <b>Chuyển vùng dữ liệu</b> (Data roaming) cho eSIM Esgo trong Trình quản lý SIM. Chờ khoảng 1 phút để máy bắt sóng — hạn 7 ngày bắt đầu tính từ thời điểm này.</div>
-                </div>
-              </li>
-            </ol>
-          </div>
-
-          <!-- 3 · Order -->
-          <div class="sec-title">
-            <span class="num">3</span>
             <h2>Thông tin đơn hàng</h2>
           </div>
 
@@ -525,11 +450,17 @@
           </div>
 
           <div class="attach">
-            <span class="chip">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.5l-8.2 8.2a5.5 5.5 0 0 1-7.8-7.8L13 4.9a3.7 3.7 0 0 1 5.2 5.2l-7.8 7.8a1.85 1.85 0 0 1-2.6-2.6l7-7" stroke="#00a651" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              PDF đính kèm
-            </span>
-            <span>File PDF tổng hợp mã QR và toàn bộ thông tin cài đặt được đính kèm trong email này — hãy lưu lại để dùng khi không có mạng.</span>
+            <div class="attach-main">
+              <span class="chip">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.5l-8.2 8.2a5.5 5.5 0 0 1-7.8-7.8L13 4.9a3.7 3.7 0 0 1 5.2 5.2l-7.8 7.8a1.85 1.85 0 0 1-2.6-2.6l7-7" stroke="#00a651" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                File PDF
+              </span>
+              <span>File PDF tổng hợp mã QR và toàn bộ thông tin cài đặt — bấm nút bên cạnh để <b>tải file về máy</b> và lưu lại dùng khi không có mạng. File này cũng được đính kèm trong email.</span>
+            </div>
+            <a class="pdf-dl" href="{{pdf_url}}" download data-download>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14 7.8 9.8M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Tải file PDF
+            </a>
           </div>
 
           <a class="cta" href="#" onclick="return false;">
@@ -564,11 +495,11 @@
         var toast = document.getElementById('toast');
         var toastText = document.getElementById('toast-text');
         var toastTimer = null;
-        function showToast(msg) {
+        function showToast(msg, ms) {
           toastText.textContent = msg;
           toast.classList.add('show');
           clearTimeout(toastTimer);
-          toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+          toastTimer = setTimeout(function () { toast.classList.remove('show'); }, ms || 2200);
         }
 
         function fallbackCopy(text) {
@@ -605,19 +536,72 @@
           });
         });
 
-        var tabIos = document.getElementById('tab-ios');
-        var tabAndroid = document.getElementById('tab-android');
-        var panelIos = document.getElementById('panel-ios');
-        var panelAndroid = document.getElementById('panel-android');
-        function selectTab(which) {
-          var ios = which === 'ios';
-          tabIos.setAttribute('aria-selected', ios ? 'true' : 'false');
-          tabAndroid.setAttribute('aria-selected', ios ? 'false' : 'true');
-          panelIos.hidden = !ios;
-          panelAndroid.hidden = ios;
+        var pdfDl = document.querySelector('[data-download]');
+        if (pdfDl) {
+          pdfDl.addEventListener('click', function (e) {
+            var href = pdfDl.getAttribute('href') || '';
+            /* In the preview the href is still the {{pdf_url}} template variable,
+               so download a real sample PDF instead of navigating; once the mail
+               system substitutes a real file URL the link downloads the actual PDF. */
+            if (href.indexOf('{{') !== -1 || href === '#') {
+              e.preventDefault();
+              downloadSamplePdf('combined', 'Tong-hop-QR.pdf');
+              showToast('Đang tải Tong-hop-QR.pdf — file mẫu của bản xem trước', 2800);
+            }
+          });
         }
-        tabIos.addEventListener('click', function () { selectTab('ios'); });
-        tabAndroid.addEventListener('click', function () { selectTab('android'); });
+
+        /* Sample-PDF generator used by the preview download above: builds a
+           real, valid PDF in the browser so the “Tải file PDF” button still
+           downloads a file when clicked in the preview. */
+        function escPdf(s) { return s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'); }
+        function samplePdfBlob(heading, lines) {
+          var ops = [];
+          var y = 792;
+          ops.push('BT /F1 17 Tf 48 ' + y + ' Td (' + escPdf(heading) + ') Tj ET');
+          y -= 34;
+          lines.forEach(function (line) {
+            ops.push('BT /F1 11 Tf 48 ' + y + ' Td (' + escPdf(line) + ') Tj ET');
+            y -= 19;
+          });
+          var stream = ops.join('\n');
+          var objs = [
+            '<< /Type /Catalog /Pages 2 0 R >>',
+            '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+            '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+            '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+            '<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream'
+          ];
+          var pdf = '%PDF-1.4\n';
+          var offsets = [];
+          for (var i = 0; i < objs.length; i++) {
+            offsets.push(pdf.length);
+            pdf += (i + 1) + ' 0 obj\n' + objs[i] + '\nendobj\n';
+          }
+          var xref = pdf.length;
+          pdf += 'xref\n0 6\n0000000000 65535 f \n';
+          offsets.forEach(function (off) {
+            pdf += ('0000000000' + off).slice(-10) + ' 00000 n \n';
+          });
+          pdf += 'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF';
+          return new Blob([pdf], { type: 'application/pdf' });
+        }
+        function downloadSamplePdf(kind, filename) {
+          var blob = samplePdfBlob(filename, [
+            'ESGO - FILE MAU XEM TRUOC (ban that chua ma QR that cua don)',
+            'File nay gom ma QR va toan bo thong tin cai dat cua eSIM,',
+            'duoc dinh kem trong email giao eSIM.',
+            'Moi ma QR chi cai duoc mot lan, tren mot may.'
+          ]);
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        }
       })();
     </script>
   </body>
